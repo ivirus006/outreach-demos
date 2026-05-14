@@ -1,0 +1,51 @@
+{
+  "salon": "BOSFOR",
+  "location": "ТЦ VEGAS 24 км МКАД, Москва",
+  "source": "Yandex Maps",
+  "yandex_org_id": "1252382349",
+  "photos": [
+    {
+      "filename": "bosfor_1.jpg",
+      "url": "https://avatars.mds.yandex.net/get-altay/4537001/2a00000177434bc67d6b3a9f6f6731d472d5/XXXL",
+      "yandex_id": "4537001/2a00000177434bc67d6b3a9f6f6731d472d5",
+      "size_bytes": 233747,
+      "size_suffix": "XXXL"
+    },
+    {
+      "filename": "bosfor_2.jpg",
+      "url": "https://avatars.mds.yandex.net/get-altay/18101536/2a0000019ce087a2ee654899e2b070d1c806/XXXL",
+      "yandex_id": "18101536/2a0000019ce087a2ee654899e2b070d1c806",
+      "size_bytes": 311868,
+      "size_suffix": "XXXL"
+    },
+    {
+      "filename": "bosfor_3.jpg",
+      "url": "https://avatars.mds.yandex.net/get-altay/19519244/2a0000019ce087e54d7586644d7fde62f55c/XXXL",
+      "yandex_id": "19519244/2a0000019ce087e54d7586644d7fde62f55c",
+      "size_bytes": 172718,
+      "size_suffix": "XXXL"
+    },
+    {
+      "filename": "bosfor_4.jpg",
+      "url": "https://avatars.mds.yandex.net/get-altay/5584259/2a0000017e912a86d740c8f8058920e23ab4/XXXL",
+      "yandex_id": "5584259/2a0000017e912a86d740c8f8058920e23ab4",
+      "size_bytes": 249758,
+      "size_suffix": "XXXL"
+    },
+    {
+      "filename": "bosfor_5.jpg",
+      "url": "https://avatars.mds.yandex.net/get-altay/4618902/2a00000177434c5b5a4a1210ef31905fb38f/XXXL",
+      "yandex_id": "4618902/2a00000177434c5b5a4a1210ef31905fb38f",
+      "size_bytes": 197065,
+      "size_suffix": "XXXL"
+    },
+    {
+      "filename": "bosfor_6.jpg",
+      "url": "https://avatars.mds.yandex.net/get-altay/5579175/2a0000017e91db8b0304fca7a87b6bcc4754/XXXL",
+      "yandex_id": "5579175/2a0000017e91db8b0304fca7a87b6bcc4754",
+      "size_bytes": 232321,
+      "size_suffix": "XXXL"
+    }
+  ],
+  "total_downloaded": 6
+}

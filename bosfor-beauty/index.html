@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOSFOR — Салон красоты Москва | ТЦ VEGAS 24км МКАД</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ffffff;
+  color: #222222;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; cursor: pointer; font-family: inherit; }
+ul { list-style: none; }
+
+/* ===== VARIABLES ===== */
+:root {
+  --white: #ffffff;
+  --text: #222222;
+  --text-secondary: #6a6a6a;
+  --accent: #ff385c;
+  --accent-hover: #e0304f;
+  --bg-light: #f7f7f7;
+  --bg-pill: #f2f2f2;
+  --shadow-card:
+    rgba(0,0,0,0.02) 0px 0px 0px 1px,
+    rgba(0,0,0,0.04) 0px 2px 6px,
+    rgba(0,0,0,0.10) 0px 4px 8px;
+  --shadow-hover:
+    rgba(0,0,0,0.03) 0px 0px 0px 1px,
+    rgba(0,0,0,0.08) 0px 4px 12px,
+    rgba(0,0,0,0.16) 0px 8px 20px;
+  --radius-card: 20px;
+  --radius-btn: 8px;
+  --radius-pill: 50px;
+  --max-width: 1200px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid #ebebeb;
+  transition: box-shadow 0.2s;
+}
+.nav.scrolled {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.nav__logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.44px;
+  color: var(--text);
+}
+.nav__logo span { color: var(--accent); }
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav__link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  transition: background 0.15s;
+}
+.nav__link:hover { background: var(--bg-pill); }
+.nav__btn {
+  background: var(--text);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius-btn);
+  transition: opacity 0.15s;
+}
+.nav__btn:hover { opacity: 0.85; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background: url('images/bosfor_1.jpg') center/cover no-repeat;
+  filter: brightness(0.55);
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: var(--white);
+  padding: 0 24px;
+}
+.hero__badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.hero__title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.44px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.hero__subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-bottom: 28px;
+}
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: var(--radius-btn);
+  transition: background 0.15s;
+}
+.hero__cta:hover { background: var(--accent-hover); }
+
+/* ===== CATEGORIES ===== */
+.categories {
+  padding: 32px 0 8px;
+  position: sticky;
+  top: 68px;
+  z-index: 90;
+  background: var(--white);
+  border-bottom: 1px solid #ebebeb;
+}
+.categories__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.categories__scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 12px;
+}
+.categories__scroll::-webkit-scrollbar { display: none; }
+.pill {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill:hover, .pill.active {
+  background: var(--white);
+  border-color: #222222;
+  box-shadow: var(--shadow-card);
+}
+.pill.active { color: var(--text); }
+.pill__icon { font-size: 18px; }
+
+/* ===== SECTIONS COMMON ===== */
+.section {
+  padding: 56px 0;
+}
+.section__header {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  margin-bottom: 28px;
+}
+.section__title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.44px;
+}
+.section__subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ===== SERVICES GRID ===== */
+.services__grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+.card__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.card:hover .card__img { transform: scale(1.05); }
+.card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--white);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+.card__body {
+  padding: 16px 20px 20px;
+}
+.card__name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 4px;
+}
+.card__desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.card__price span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ===== STATS ===== */
+.stats {
+  background: var(--bg-light);
+}
+.stats__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+.stat__number {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.44px;
+}
+.stat__label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ===== GALLERY ===== */
+.gallery__grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.gallery__item {
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  position: relative;
+  cursor: pointer;
+}
+.gallery__item:first-child {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  aspect-ratio: auto;
+}
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.gallery__item:hover img { transform: scale(1.05); }
+.gallery__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.15) 100%);
+  pointer-events: none;
+}
+
+/* ===== REVIEWS ===== */
+.reviews__grid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+.review {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+.review__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.review__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.review__info { line-height: 1.3; }
+.review__name { font-size: 15px; font-weight: 600; }
+.review__date { font-size: 13px; color: var(--text-secondary); }
+.review__stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+.star { color: var(--accent); font-size: 14px; }
+.star--empty { color: #ddd; }
+.review__text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ===== CTA ===== */
+.cta {
+  background: var(--accent);
+  padding: 64px 0;
+  text-align: center;
+}
+.cta__title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.44px;
+  margin-bottom: 8px;
+}
+.cta__subtitle {
+  font-size: 16px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 28px;
+}
+.cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: var(--radius-btn);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cta__btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #f7f7f7;
+  padding: 48px 0 32px;
+}
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.footer__brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.44px;
+  margin-bottom: 8px;
+}
+.footer__brand-name span { color: var(--accent); }
+.footer__brand-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.footer__socials {
+  display: flex;
+  gap: 10px;
+}
+.footer__social {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: box-shadow 0.15s, transform 0.15s;
+  box-shadow: var(--shadow-card);
+}
+.footer__social:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-hover);
+}
+.footer__col-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.footer__link {
+  display: block;
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  transition: color 0.15s;
+}
+.footer__link:hover { color: var(--text); }
+.footer__bottom {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px 24px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 36px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .stats__inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery__item:first-child { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  .nav__link { display: none; }
+  .hero { height: 380px; }
+  .hero__title { font-size: 24px; }
+  .section__title { font-size: 22px; }
+  .services__grid { grid-template-columns: 1fr; }
+  .gallery__grid { grid-template-columns: 1fr; }
+  .gallery__item:first-child { grid-column: auto; grid-row: auto; }
+  .reviews__grid { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer__bottom { flex-direction: column; gap: 8px; }
+  .stats__inner { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">BOS<span>FOR</span></a>
+    <div class="nav__actions">
+      <a href="#services" class="nav__link">Услуги</a>
+      <a href="#gallery" class="nav__link">Галерея</a>
+      <a href="#reviews" class="nav__link">Отзывы</a>
+      <a href="#contacts" class="nav__link">Контакты</a>
+      <a href="https://wa.me/79852109010" class="nav__btn" target="_blank">Записаться</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__content">
+    <div class="hero__badge">✨ 12+ лет в beauty индустрии</div>
+    <h1 class="hero__title">Ваша красота — наша профессия</h1>
+    <p class="hero__subtitle">Салон красоты BOSFOR · Москва · ТЦ VEGAS 24км МКАД</p>
+    <a href="https://wa.me/79852109010" class="hero__cta" target="_blank">Записаться онлайн →</a>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="categories">
+  <div class="categories__inner">
+    <div class="categories__scroll">
+      <button class="pill active" data-filter="all"><span class="pill__icon">✨</span> Все услуги</button>
+      <button class="pill" data-filter="hair"><span class="pill__icon">💇‍♀️</span> Парикмахерские</button>
+      <button class="pill" data-filter="nails"><span class="pill__icon">💅</span> Ногтевой сервис</button>
+      <button class="pill" data-filter="cosmetology"><span class="pill__icon">💆‍♀️</span> Косметология</button>
+      <button class="pill" data-filter="lashes"><span class="pill__icon">👁️</span> Ресницы</button>
+      <button class="pill" data-filter="brows"><span class="pill__icon">🪡</span> Брови</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="section__header">
+    <h2 class="section__title">Наши услуги</h2>
+    <p class="section__subtitle">Профессиональный уход от лучших мастеров Москвы</p>
+  </div>
+  <div class="services__grid">
+
+    <div class="card" data-category="hair">
+      <div class="card__img-wrap">
+        <img class="card__img" src="images/bosfor_2.jpg" alt="Парикмахерские услуги" loading="lazy">
+        <div class="card__badge">Популярное</div>
+      </div>
+      <div class="card__body">
+        <div class="card__name">Парикмахерские услуги</div>
+        <div class="card__desc">Стрижки, окрашивание, укладки, кератин, ботокс для волос</div>
+        <div class="card__price">от 2&nbsp;000&nbsp;₽ <span>/ процедура</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-category="nails">
+      <div class="card__img-wrap">
+        <img class="card__img" src="images/bosfor_3.jpg" alt="Ногтевой сервис" loading="lazy">
+      </div>
+      <div class="card__body">
+        <div class="card__name">Ногтевой сервис</div>
+        <div class="card__desc">Маникюр, педикюр, наращивание, дизайн ногтей</div>
+        <div class="card__price">от 1&nbsp;800&nbsp;₽ <span>/ процедура</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-category="cosmetology">
+      <div class="card__img-wrap">
+        <img class="card__img" src="images/bosfor_4.jpg" alt="Косметология" loading="lazy">
+        <div class="card__badge">Хит</div>
+      </div>
+      <div class="card__body">
+        <div class="card__name">Косметология</div>
+        <div class="card__desc">Чистка лица, пилинги, уходовые процедуры, аппаратная косметология</div>
+        <div class="card__price">от 2&nbsp;500&nbsp;₽ <span>/ процедура</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-category="lashes">
+      <div class="card__img-wrap">
+        <img class="card__img" src="images/bosfor_5.jpg" alt="Наращивание ресниц" loading="lazy">
+      </div>
+      <div class="card__body">
+        <div class="card__name">Наращивание ресниц</div>
+        <div class="card__desc">Классика, 2D/3D объём, мокрый эффект, лисий эффект</div>
+        <div class="card__price">от 1&nbsp;500&nbsp;₽ <span>/ процедура</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-category="brows">
+      <div class="card__img-wrap">
+        <img class="card__img" src="images/bosfor_6.jpg" alt="Брови" loading="lazy">
+      </div>
+      <div class="card__body">
+        <div class="card__name">Оформление бровей</div>
+        <div class="card__desc">Архитектура бровей, коррекция, окрашивание, ламинирование</div>
+        <div class="card__price">от 800&nbsp;₽ <span>/ процедура</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-category="hair">
+      <div class="card__img-wrap">
+        <img class="card__img" src="images/bosfor_1.jpg" alt="Окрашивание волос" loading="lazy">
+        <div class="card__badge">Мастер</div>
+      </div>
+      <div class="card__body">
+        <div class="card__name">Окрашивание волос</div>
+        <div class="card__desc">Балаяж, шатуш, airtouch, блондирование, тонирование</div>
+        <div class="card__price">от 4&nbsp;500&nbsp;₽ <span>/ процедура</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats" id="stats">
+  <div class="stats__inner">
+    <div class="stat">
+      <div class="stat__number">12+</div>
+      <div class="stat__label">Лет в beauty индустрии</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number">2&nbsp;000+</div>
+      <div class="stat__label">Довольных клиентов</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number">4.8 ⭐</div>
+      <div class="stat__label">Рейтинг / 50+ отзывов</div>
+    </div>
+    <div class="stat">
+      <div class="stat__number">5</div>
+      <div class="stat__label">Направлений красоты</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" id="gallery">
+  <div class="section__header">
+    <h2 class="section__title">Галерея работ</h2>
+    <p class="section__subtitle">Результаты, которые говорят сами за себя</p>
+  </div>
+  <div class="gallery__grid">
+    <div class="gallery__item">
+      <img src="images/bosfor_2.jpg" alt="Работа 1" loading="lazy">
+    </div>
+    <div class="gallery__item">
+      <img src="images/bosfor_3.jpg" alt="Работа 2" loading="lazy">
+    </div>
+    <div class="gallery__item">
+      <img src="images/bosfor_4.jpg" alt="Работа 3" loading="lazy">
+    </div>
+    <div class="gallery__item">
+      <img src="images/bosfor_5.jpg" alt="Работа 4" loading="lazy">
+    </div>
+    <div class="gallery__item">
+      <img src="images/bosfor_6.jpg" alt="Работа 5" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section" id="reviews" style="background: var(--bg-light);">
+  <div class="section__header">
+    <h2 class="section__title">Отзывы клиентов</h2>
+    <p class="section__subtitle">⭐ 4.8 средний рейтинг на основании 50+ отзывов</p>
+  </div>
+  <div class="reviews__grid">
+
+    <div class="review">
+      <div class="review__top">
+        <div class="review__avatar">А</div>
+        <div class="review__info">
+          <div class="review__name">Анна К.</div>
+          <div class="review__date">Март 2026</div>
+        </div>
+      </div>
+      <div class="review__stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="review__text">Наконец нашла своего мастера! Окрашивание airtouch — просто восторг. Цвет идеальный, волосы мягкие. Обязательно вернусь! 💕</div>
+    </div>
+
+    <div class="review">
+      <div class="review__top">
+        <div class="review__avatar">М</div>
+        <div class="review__info">
+          <div class="review__name">Мария В.</div>
+          <div class="review__date">Февраль 2026</div>
+        </div>
+      </div>
+      <div class="review__stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="review__text">Лучший салон на МКАД! Делала чистку лица — кожа просто сияет. Мастер всё объяснила, подобрала уход. Рекомендую всей душой 🙏</div>
+    </div>
+
+    <div class="review">
+      <div class="review__top">
+        <div class="review__avatar">Е</div>
+        <div class="review__info">
+          <div class="review__name">Елена П.</div>
+          <div class="review__date">Январь 2026</div>
+        </div>
+      </div>
+      <div class="review__stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star star--empty">★</span>
+      </div>
+      <div class="review__text">Наращивание ресниц — 3D объём, выгляжу отдохнувшей даже без макияжа! Единственное — хотелось бы больше окон на выходные.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <h2 class="cta__title">Готовы стать красивее?</h2>
+  <p class="cta__subtitle">Запишитесь прямо сейчас — первый визит со скидкой 15%</p>
+  <a href="https://wa.me/79852109010?text=Здравствуйте!%20Хочу%20записаться%20в%20BOSFOR" class="cta__btn" target="_blank">Написать в WhatsApp →</a>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contacts">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <div class="footer__brand-name">BOS<span>FOR</span></div>
+      <p class="footer__brand-desc">Ваша красота — наша профессия.<br>Салон красоты в Москве, ТЦ VEGAS 24км МКАД.</p>
+      <div class="footer__socials">
+        <a href="https://wa.me/79852109010" class="footer__social" title="WhatsApp" target="_blank">💬</a>
+        <a href="https://t.me/bosforvegas" class="footer__social" title="Telegram" target="_blank">✈️</a>
+        <a href="https://vk.com/club211443449" class="footer__social" title="VK" target="_blank">🔷</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer__col-title">Услуги</div>
+      <a href="#services" class="footer__link">Парикмахерские</a>
+      <a href="#services" class="footer__link">Ногтевой сервис</a>
+      <a href="#services" class="footer__link">Косметология</a>
+      <a href="#services" class="footer__link">Ресницы</a>
+      <a href="#services" class="footer__link">Брови</a>
+    </div>
+    <div>
+      <div class="footer__col-title">Информация</div>
+      <a href="#" class="footer__link">О салоне</a>
+      <a href="#gallery" class="footer__link">Галерея</a>
+      <a href="#reviews" class="footer__link">Отзывы</a>
+      <a href="#" class="footer__link">Акции</a>
+    </div>
+    <div>
+      <div class="footer__col-title">Контакты</div>
+      <a href="tel:+79852109010" class="footer__link">+7 985 210-90-10</a>
+      <a href="https://wa.me/79852109010" class="footer__link" target="_blank">WhatsApp</a>
+      <a href="https://t.me/bosforvegas" class="footer__link" target="_blank">Telegram</a>
+      <a href="https://vk.com/club211443449" class="footer__link" target="_blank">ВКонтакте</a>
+      <span class="footer__link">Москва, ТЦ VEGAS 24км МКАД</span>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 BOSFOR. Все права защищены.</span>
+    <span>Сделано с ❤️</span>
+  </div>
+</footer>
+
+<script>
+// Nav shadow on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Category pills filter
+const pills = document.querySelectorAll('.pill');
+const cards = document.querySelectorAll('.card');
+
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    pills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const filter = pill.dataset.filter;
+
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.category === filter) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = 140;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
