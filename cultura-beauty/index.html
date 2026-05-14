@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Культура бьюти — Салон красоты в Таганроге | Рейтинг 5.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',-apple-system,sans-serif;color:#2d2d2d;background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --accent:#c96442;
+  --accent-dark:#b5583a;
+  --warm:#faf7f4;
+  --dark:#1e1b1a;
+}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(30,27,26,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background .3s}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{display:flex;align-items:center;gap:10px;color:#fff}
+.nav-logo img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;color:rgba(255,255,255,0.7);transition:color .2s;font-weight:500}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--accent);color:#fff;padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;transition:background .2s}
+.nav-cta:hover{background:var(--accent-dark)}
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.nav-burger span{width:20px;height:2px;background:#fff;border-radius:1px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,27,26,0.8) 0%,rgba(30,27,26,0.4) 50%,rgba(30,27,26,0.65) 100%)}
+.hero-content{position:relative;z-index:2;max-width:650px;color:#fff}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);padding:8px 18px;border-radius:50px;font-size:14px;font-weight:500;margin-bottom:24px;border:1px solid rgba(255,255,255,0.15)}
+.hero-badge-star{color:var(--accent);font-size:16px;letter-spacing:2px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,4.5rem);line-height:1.08;margin-bottom:20px;font-weight:700}
+.hero-sub{font-size:1.1rem;color:rgba(255,255,255,0.75);max-width:480px;line-height:1.7;margin-bottom:36px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;border:none;font-family:inherit}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn-white{background:#fff;color:var(--dark)}
+.btn-white:hover{background:#f5f5f5;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.4)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%)translateY(0)}50%{transform:translateX(-50%)translateY(8px)}}
+.hero-scroll svg{width:28px;height:28px;stroke:rgba(255,255,255,0.6)}
+
+/* SECTION HEADERS */
+.section-tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:16px;color:var(--dark)}
+.section-sub{font-size:1.05rem;color:#6b6562;max-width:560px;line-height:1.7}
+
+/* SERVICES */
+.services{background:var(--warm)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:48px}
+.svc-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.04);transition:transform .25s,box-shadow .25s}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(0,0,0,0.06),0 8px 28px rgba(0,0,0,0.08)}
+.svc-visual{height:180px;overflow:hidden;position:relative}
+.svc-visual-gradient{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.svc-body{padding:22px 24px 24px}
+.svc-body h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;margin-bottom:6px;color:var(--dark)}
+.svc-desc{font-size:14px;color:#6b6562;line-height:1.6;margin-bottom:14px}
+.svc-price{font-size:15px;font-weight:700;color:var(--accent)}
+.svc-price span{font-weight:400;font-size:13px;color:#999}
+
+/* STATS */
+.stats{background:var(--dark);color:#fff;text-align:center}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px}
+.stat-num{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--accent);line-height:1;margin-bottom:8px}
+.stat-label{font-size:14px;color:rgba(255,255,255,0.55);font-weight:500}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:12px;margin-top:48px}
+.gallery-grid .tall{grid-row:span 2}
+.gallery-grid .wide{grid-column:span 2}
+.gallery-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery-item:hover img{transform:scale(1.05)}
+
+/* REVIEWS */
+.reviews{background:var(--warm)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:48px}
+.rv-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.04)}
+.rv-stars{display:flex;gap:2px;color:#e8b84b;font-size:18px;margin-bottom:14px}
+.rv-text{font-size:15px;line-height:1.7;color:#4a4542;margin-bottom:18px}
+.rv-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid #eee}
+.rv-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#e88a6e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
+.rv-name{font-weight:600;font-size:14px;color:var(--dark)}
+.rv-service{font-size:12px;color:#999}
+
+/* CTA */
+.cta-section{position:relative;overflow:hidden;text-align:center;color:#fff}
+.cta-section-bg{position:absolute;inset:0;z-index:0}
+.cta-section-bg img{width:100%;height:100%;object-fit:cover}
+.cta-section-bg::after{content:'';position:absolute;inset:0;background:rgba(30,27,26,0.85)}
+.cta-section .container{position:relative;z-index:1;padding:100px 24px}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+.cta-section p{font-size:1.05rem;opacity:0.8;max-width:500px;margin:0 auto 36px;line-height:1.7}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+.footer{background:var(--dark);color:rgba(255,255,255,0.5);padding:56px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;font-weight:600;margin-bottom:10px}
+.footer-desc{font-size:13px;line-height:1.7;max-width:260px}
+.footer-heading{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.7);font-weight:600;margin-bottom:16px}
+.footer a{display:block;font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:10px;transition:color .2s}
+.footer a:hover{color:var(--accent)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;flex-wrap:wrap;gap:8px}
+
+/* MOBILE BAR */
+.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;background:rgba(30,27,26,0.95);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.08);padding:8px 16px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.mobile-bar-inner{display:flex;justify-content:space-around;align-items:center}
+.mobile-bar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:rgba(255,255,255,0.5);transition:color .2s}
+.mobile-bar a:hover,.mobile-bar a.active{color:var(--accent)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .hero h1{font-size:2.4rem}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .gallery-grid .wide{grid-column:span 1}
+  .gallery-grid .tall{grid-row:span 1}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .mobile-bar{display:block}
+  body{padding-bottom:70px}
+}
+@media(max-width:540px){
+  .section{padding:56px 0}
+  .hero{min-height:90vh}
+  .hero h1{font-size:2rem}
+  .hero-actions{flex-direction:column}
+  .btn{justify-content:center}
+  .services-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+  .reviews-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-btns{flex-direction:column;align-items:stretch}
+}
+
+/* FADE IN */
+.fade{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="images/logo.png" alt="Культура бьюти" onerror="this.style.display='none'">
+      <span class="nav-logo-text">Культура бьюти</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="https://wa.me/79994840232" class="nav-cta" target="_blank">Записаться</a>
+    </div>
+    <button class="nav-burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU OVERLAY -->
+<div id="mobile-overlay" style="position:fixed;inset:0;z-index:200;background:rgba(30,27,26,0.97);backdrop-filter:blur(16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .3s">
+  <button style="position:absolute;top:24px;right:24px;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()" style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff">Услуги</a>
+  <a href="#gallery" onclick="toggleMenu()" style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff">Галерея</a>
+  <a href="#reviews" onclick="toggleMenu()" style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff">Отзывы</a>
+  <a href="#contacts" onclick="toggleMenu()" style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff">Контакты</a>
+  <a href="https://wa.me/79994840232" onclick="toggleMenu()" class="btn btn-accent" target="_blank">Записаться</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"><img src="images/hero-interior.jpg" alt="Интерьер салона Культура бьюти"></div>
+  <div class="container">
+    <div class="hero-content fade">
+      <div class="hero-badge">
+        <span class="hero-badge-star">★★★★★</span> 5.0 · 452 отзыва
+      </div>
+      <h1>Интеллигентный сервис и премиум-качество</h1>
+      <p class="hero-sub">Салон красоты в Таганроге, где каждая деталь продумана ради вашего комфорта. Маникюр, массаж, косметология — от опытных мастеров с душой.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/79994840232" class="btn btn-accent" target="_blank">Записаться онлайн</a>
+        <a href="#services" class="btn btn-outline">Смотреть услуги</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M7 13l5 5 5-5"/><path d="M7 6l5 5 5-5"/></svg></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="container">
+    <div class="fade" style="text-align:center">
+      <span class="section-tag">Услуги</span>
+      <h2 class="section-title">Всё для вашей красоты</h2>
+      <p class="section-sub" style="margin:0 auto">От маникюра до косметологии — полный спектр процедур с вниманием к каждой детали</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card fade">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#fef6f1,#fce4d6)">
+          <div class="svc-visual-gradient">💅</div>
+        </div>
+        <div class="svc-body">
+          <h3>Маникюр</h3>
+          <p class="svc-desc">Комбинированный и аппаратный маникюр с покрытием гель-лаком. Тщательная обработка, стойкий результат.</p>
+          <div class="svc-price">1 000 – 2 800 ₽ <span>/ визит</span></div>
+        </div>
+      </div>
+      <div class="svc-card fade">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#f0f7f4,#dcebe4)">
+          <div class="svc-visual-gradient">🦶</div>
+        </div>
+        <div class="svc-body">
+          <h3>Педикюр</h3>
+          <p class="svc-desc">Уход за стопами с профессиональными средствами. Комфорт, аккуратность, здоровье ваших ног.</p>
+          <div class="svc-price">1 100 – 2 700 ₽ <span>/ визит</span></div>
+        </div>
+      </div>
+      <div class="svc-card fade">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#f5f0fa,#e8ddf5)">
+          <div class="svc-visual-gradient">💆</div>
+        </div>
+        <div class="svc-body">
+          <h3>Массаж</h3>
+          <p class="svc-desc">Расслабляющий и лечебный массаж. Снимаем напряжение, восстанавливаем баланс тела и духа.</p>
+          <div class="svc-price">от 1 500 ₽ <span>/ сеанс</span></div>
+        </div>
+      </div>
+      <div class="svc-card fade">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#fef9f0,#fdf0d5)">
+          <div class="svc-visual-gradient">✨</div>
+        </div>
+        <div class="svc-body">
+          <h3>Косметология</h3>
+          <p class="svc-desc">Очищение, питание, омоложение. Работаем с проверенными линиями профессионального ухода.</p>
+          <div class="svc-price">от 1 500 ₽ <span>/ процедура</span></div>
+        </div>
+      </div>
+      <div class="svc-card fade">
+        <div class="svc-visual" style="background:linear-gradient(135deg,#fdf2f5,#fce4e8)">
+          <div class="svc-visual-gradient">✂️</div>
+        </div>
+        <div class="svc-body">
+          <h3>Парикмахер</h3>
+          <p class="svc-desc">Стрижки, окрашивание, укладки. Подчёркиваем индивидуальность, создаём форму и стиль.</p>
+          <div class="svc-price">от 1 500 ₽ <span>/ услуга</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats section">
+  <div class="container">
+    <div class="fade" style="text-align:center">
+      <span class="section-tag" style="color:var(--accent)">Доверие</span>
+      <h2 class="section-title" style="color:#fff">Цифры говорят за нас</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="fade"><div class="stat-num">5.0</div><div class="stat-label">Рейтинг на Яндекс</div></div>
+      <div class="fade" style="transition-delay:.1s"><div class="stat-num">452</div><div class="stat-label">Отзыва от клиентов</div></div>
+      <div class="fade" style="transition-delay:.2s"><div class="stat-num">8+</div><div class="stat-label">Лет опыта</div></div>
+      <div class="fade" style="transition-delay:.3s"><div class="stat-num">5</div><div class="stat-label">Направлений красоты</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="fade" style="text-align:center">
+      <span class="section-tag">Галерея</span>
+      <h2 class="section-title">Загляните к нам</h2>
+      <p class="section-sub" style="margin:0 auto">Уютное пространство, где красота встречает заботу</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide tall fade">
+        <img src="images/hero-interior.jpg" alt="Интерьер салона">
+      </div>
+      <div class="gallery-item fade" style="transition-delay:.1s">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#fef6f1,#fce4d6);display:flex;align-items:center;justify-content:center;font-size:2.5rem">🪞</div>
+      </div>
+      <div class="gallery-item fade" style="transition-delay:.15s">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#f0f7f4,#dcebe4);display:flex;align-items:center;justify-content:center;font-size:2.5rem">💆‍♀️</div>
+      </div>
+      <div class="gallery-item fade" style="transition-delay:.2s">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#fdf2f5,#fce4e8);display:flex;align-items:center;justify-content:center;font-size:2.5rem">💅</div>
+      </div>
+      <div class="gallery-item fade" style="transition-delay:.25s">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#fef9f0,#fdf0d5);display:flex;align-items:center;justify-content:center;font-size:2.5rem">✨</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="fade" style="text-align:center">
+      <span class="section-tag">Отзывы</span>
+      <h2 class="section-title">Что говорят наши клиенты</h2>
+      <p class="section-sub" style="margin:0 auto">452 человека уже поделились впечатлениями — и это только начало</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="rv-card fade">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">Наконец-то нашла салон, где всё на высшем уровне — от встречи до результата. Маникюр держится отлично, атмосфера невероятная.</p>
+        <div class="rv-author">
+          <div class="rv-avatar">А</div>
+          <div><div class="rv-name">Анна</div><div class="rv-service">Маникюр</div></div>
+        </div>
+      </div>
+      <div class="rv-card fade" style="transition-delay:.1s">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">Массаж — это что-то! Мастер сразу нашёл проблемные зоны. После курса чувствую себя другим человеком. Рекомендую всем.</p>
+        <div class="rv-author">
+          <div class="rv-avatar">Д</div>
+          <div><div class="rv-name">Дмитрий</div><div class="rv-service">Массаж</div></div>
+        </div>
+      </div>
+      <div class="rv-card fade" style="transition-delay:.2s">
+        <div class="rv-stars">★★★★★</div>
+        <p class="rv-text">Окрашивание — идеально подобран тон. Мастер всё объяснила, волосы после — шёлк! Возвращаюсь только сюда.</p>
+        <div class="rv-author">
+          <div class="rv-avatar">Е</div>
+          <div><div class="rv-name">Елена</div><div class="rv-service">Парикмахер</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacts">
+  <div class="cta-section-bg"><img src="images/hero-interior.jpg" alt=""></div>
+  <div class="container">
+    <div class="fade">
+      <h2>Запишитесь прямо сейчас</h2>
+      <p>Таганрог, Петровская ул., 51 · Ежедневно 9:00–21:00 · Ответим за пару минут</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/79994840232" class="btn btn-accent" target="_blank">WhatsApp</a>
+        <a href="https://t.me/culturabeauty_tgn" class="btn btn-white" target="_blank">Telegram</a>
+        <a href="tel:+79994840232" class="btn btn-outline">+7 999 484-02-32</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Культура бьюти</div>
+        <p class="footer-desc">Интеллигентный сервис и премиум-качество. Салон красоты в сердце Таганрога.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Услуги</div>
+        <a href="#services">Маникюр</a>
+        <a href="#services">Педикюр</a>
+        <a href="#services">Массаж</a>
+        <a href="#services">Косметология</a>
+        <a href="#services">Парикмахер</a>
+      </div>
+      <div>
+        <div class="footer-heading">Контакты</div>
+        <a href="tel:+79994840232">+7 999 484-02-32</a>
+        <a href="https://wa.me/79994840232" target="_blank">WhatsApp</a>
+        <a href="https://t.me/culturabeauty_tgn" target="_blank">Telegram</a>
+        <a href="https://vk.com/culturabeauty_taganrog" target="_blank">ВКонтакте</a>
+      </div>
+      <div>
+        <div class="footer-heading">Адрес</div>
+        <p style="font-size:13px;color:rgba(255,255,255,0.45)">г. Таганрог<br>ул. Петровская, 51</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Культура бьюти</span>
+      <span>Сделано с заботой о красоте</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <div class="mobile-bar-inner">
+    <a href="#" class="active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/></svg>Главная</a>
+    <a href="#services"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Услуги</a>
+    <a href="https://wa.me/79994840232" target="_blank" style="background:var(--accent);color:#fff;padding:8px 16px;border-radius:50px;font-size:13px;font-weight:600">Записаться</a>
+    <a href="#contacts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Контакты</a>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  const overlay = document.getElementById('mobile-overlay');
+  overlay.style.opacity = overlay.style.opacity === '1' ? '0' : '1';
+  overlay.style.pointerEvents = overlay.style.pointerEvents === 'auto' ? 'none' : 'auto';
+}
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.style.background = window.scrollY > 50 ? 'rgba(30,27,26,0.95)' : 'rgba(30,27,26,0.85)';
+});
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'),i*60);
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

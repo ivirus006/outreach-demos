@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Beauty — Пространство для красоты и уюта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --warm-white:#f6f5f4;
+  --text:rgba(0,0,0,0.95);
+  --text-secondary:#615d59;
+  --accent:#0075de;
+  --accent-hover:#0066c2;
+  --badge-bg:#f2f9ff;
+  --badge-text:#097fe8;
+  --border:rgba(0,0,0,0.1);
+  --radius-sm:4px;
+  --radius-md:12px;
+  --radius-pill:9999px;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ─── NAV ─── */
+.nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-weight:700;font-size:15px;letter-spacing:-0.3px;color:var(--text)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;font-weight:500;color:var(--text-secondary);transition:color .15s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{font-size:13px;font-weight:600;background:var(--accent);color:#fff;padding:6px 14px;border-radius:var(--radius-sm);transition:background .15s}
+.nav-cta:hover{background:var(--accent-hover)}
+.nav-burger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
+.nav-burger span{display:block;width:18px;height:2px;background:var(--text);border-radius:1px}
+
+/* ─── HERO ─── */
+.hero{background:var(--white);padding:80px 24px 64px}
+.hero-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:64px}
+.hero-text{flex:1;min-width:0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--badge-bg);color:var(--badge-text);font-size:13px;font-weight:600;padding:4px 12px;border-radius:var(--radius-pill);margin-bottom:20px}
+.hero-badge svg{width:14px;height:14px;fill:var(--badge-text)}
+.hero-title{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-2.125px;line-height:1.05;margin-bottom:20px;color:var(--text)}
+.hero-sub{font-size:18px;color:var(--text-secondary);line-height:1.55;margin-bottom:32px;max-width:480px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;padding:12px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:background .15s,transform .1s}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:active{transform:scale(0.98)}
+.btn-secondary{display:inline-flex;align-items:center;gap:6px;background:var(--white);color:var(--text);font-size:15px;font-weight:600;padding:12px 24px;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer;transition:border-color .15s,transform .1s}
+.btn-secondary:hover{border-color:rgba(0,0,0,0.25)}
+.btn-secondary:active{transform:scale(0.98)}
+.hero-image{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+.hero-image img{width:100%;max-width:540px;border-radius:var(--radius-md);box-shadow:0 4px 18px rgba(0,0,0,0.04),0 2px 8px rgba(0,0,0,0.04),0 0 1px rgba(0,0,0,0.12)}
+
+/* ─── SERVICES ─── */
+.services{background:var(--warm-white);padding:64px 24px}
+.services-inner{max-width:1120px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:48px}
+.section-label{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);margin-bottom:8px}
+.section-title{font-size:26px;font-weight:700;letter-spacing:-0.625px;color:var(--text)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.service-card{background:var(--white);border-radius:var(--radius-md);border:1px solid var(--border);padding:28px 24px;transition:box-shadow .2s,transform .15s;cursor:default}
+.service-card:hover{box-shadow:0 4px 18px rgba(0,0,0,0.04),0 2px 8px rgba(0,0,0,0.04),0 0 1px rgba(0,0,0,0.16),0 1px 3px rgba(0,0,0,0.06);transform:translateY(-2px)}
+.service-icon{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--badge-bg);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.service-name{font-size:17px;font-weight:700;letter-spacing:-0.3px;margin-bottom:4px}
+.service-desc{font-size:14px;color:var(--text-secondary);line-height:1.5;margin-bottom:12px}
+.service-price{font-size:15px;font-weight:600;color:var(--accent)}
+
+/* ─── STATS ─── */
+.stats{background:var(--white);padding:64px 24px}
+.stats-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{text-align:center;padding:24px 16px}
+.stat-number{font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-1.5px;color:var(--text);line-height:1.1}
+.stat-label{font-size:14px;color:var(--text-secondary);margin-top:6px}
+
+/* ─── GALLERY ─── */
+.gallery{background:var(--warm-white);padding:64px 24px}
+.gallery-inner{max-width:1120px;margin:0 auto}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery-item{border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);aspect-ratio:4/3;background:var(--warm-white);position:relative}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gallery-item:hover img{transform:scale(1.03)}
+
+/* ─── REVIEWS ─── */
+.reviews{background:var(--white);padding:64px 24px}
+.reviews-inner{max-width:1120px;margin:0 auto}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.review-card{background:var(--white);border-radius:var(--radius-md);border:1px solid var(--border);padding:24px}
+.review-stars{display:flex;gap:2px;margin-bottom:12px;color:#f5a623;font-size:14px}
+.review-text{font-size:14px;line-height:1.6;color:var(--text);margin-bottom:16px}
+.review-author{display:flex;align-items:center;gap:10px}
+.review-avatar{width:32px;height:32px;border-radius:50%;background:var(--badge-bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent)}
+.review-name{font-size:13px;font-weight:600;color:var(--text)}
+.review-date{font-size:12px;color:var(--text-secondary)}
+
+/* ─── CTA ─── */
+.cta{background:var(--warm-white);padding:80px 24px}
+.cta-inner{max-width:720px;margin:0 auto;text-align:center}
+.cta-title{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-1.25px;line-height:1.15;margin-bottom:12px}
+.cta-sub{font-size:16px;color:var(--text-secondary);line-height:1.55;margin-bottom:32px}
+.cta-contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:24px}
+.cta-contacts a{font-size:14px;font-weight:500;color:var(--accent);display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:var(--radius-pill);background:var(--white);border:1px solid var(--border);transition:border-color .15s}
+.cta-contacts a:hover{border-color:var(--accent)}
+
+/* ─── FOOTER ─── */
+.footer{background:var(--white);border-top:1px solid var(--border);padding:40px 24px}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:13px;color:var(--text-secondary)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:13px;color:var(--text-secondary);transition:color .15s}
+.footer-links a:hover{color:var(--accent)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-inner{flex-direction:column;gap:40px}
+  .hero-image{order:-1}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-burger{display:flex}
+  .hero{padding:40px 20px 40px}
+  .hero-title{font-size:36px;letter-spacing:-1.25px}
+  .gallery-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column;text-align:center}
+
+  /* Mobile nav open */
+  .nav-links.show{display:flex;flex-direction:column;position:absolute;top:56px;left:0;right:0;background:var(--white);padding:24px;gap:16px;border-bottom:1px solid var(--border)}
+}
+
+/* Placeholder images */
+.img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f0f0ee 0%,#e8e7e5 100%);font-size:13px;color:var(--text-secondary);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Prime <span>Beauty</span></a>
+    <div class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+      <a href="https://wa.me/79199992355" class="nav-cta" target="_blank">Записаться</a>
+    </div>
+    <div class="nav-burger" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <svg viewBox="0 0 16 16"><path d="M8 1l1.85 3.74L14 5.27l-2.99 2.92.71 4.12L8 10.4l-3.72 1.91.71-4.12L2 5.27l4.15-.53L8 1z"/></svg>
+        Рейтинг 5.0 · 100+ отзывов
+      </div>
+      <h1 class="hero-title">Пространство для красоты и уюта</h1>
+      <p class="hero-sub">Салон Prime Beauty в Одинцово — женские стрижки, окрашивание AirTouch, брови, ресницы, массаж и косметология в атмосфере заботы</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/79199992355" class="btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c0-5.45 4.436-9.886 9.888-9.886 2.64 0 5.122 1.03 6.99 2.897a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449C18.247 1.245 15.248 0 12.045 0 5.463 0 .104 5.334.1 11.893a11.86 11.86 0 001.594 5.945L0 24l6.335-1.652a11.92 11.92 0 005.688 1.448h.005c6.582 0 11.942-5.336 11.945-11.896 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+          Записаться в WhatsApp
+        </a>
+        <a href="tel:+79199992355" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.58.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          Позвонить
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="images/prime_beauty_interior_1.jpg" alt="Интерьер Prime Beauty" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_interior_1.jpg</div>'">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-header">
+      <div class="section-label">Услуги</div>
+      <h2 class="section-title">Наши услуги</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Женские стрижки</div>
+        <div class="service-desc">Каре, боб, каскад, удлинённое каре — подберём форму, которая подчеркнёт ваши черты</div>
+        <div class="service-price">от 1 500 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <div class="service-name">Окрашивание AirTouch</div>
+        <div class="service-desc">Плавные переходы, естественный эффект и бережное отношение к волосам</div>
+        <div class="service-price">от 3 000 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👁️</div>
+        <div class="service-name">Брови и ресницы</div>
+        <div class="service-desc">Архитектура бровей, ламинирование, наращивание — взгляд, который запоминается</div>
+        <div class="service-price">от 900 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💆</div>
+        <div class="service-name">Массаж</div>
+        <div class="service-desc">Расслабляющий, лимфодренажный, антицеллюлитный — восстановление тела и души</div>
+        <div class="service-price">от 1 500 ₽</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔬</div>
+        <div class="service-name">Косметология</div>
+        <div class="service-desc">Чистка, пилинг, уходовые процедуры — сияющая кожа без фильтров</div>
+        <div class="service-price">от 1 500 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-number">5.0</div>
+      <div class="stat-label">Рейтинг на Яндекс</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">100+</div>
+      <div class="stat-label">Довольных клиентов</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Направлений</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">6+</div>
+      <div class="stat-label">Лет опыта</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-header">
+      <div class="section-label">Галерея</div>
+      <h2 class="section-title">Наш салон</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/prime_beauty_interior_2.jpg" alt="Интерьер салона" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_interior_2.jpg</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="images/prime_beauty_interior_3.jpg" alt="Зона ожидания" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_interior_3.jpg</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="images/prime_beauty_services_1.jpg" alt="Рабочее место мастера" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_services_1.jpg</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="images/prime_beauty_services_2.jpg" alt="Процесс работы" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_services_2.jpg</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="images/prime_beauty_post_1.jpg" alt="Результат работы" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_post_1.jpg</div>'">
+      </div>
+      <div class="gallery-item">
+        <img src="images/prime_beauty_interior_1.jpg" alt="Вход в салон" onerror="this.outerHTML='<div class=\'img-placeholder\'>prime_beauty_interior_1.jpg</div>'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="section-header">
+      <div class="section-label">Отзывы</div>
+      <h2 class="section-title">Что говорят клиенты</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Хожу только сюда! Окрашивание AirTouch — просто мечта, цвет идеальный, волосы живые. Мастера — настоящие профи.</div>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div>
+            <div class="review-name">Анна К.</div>
+            <div class="review-date">Октябрь 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Наконец нашла своего мастера по стрижкам! Всё объяснили, подобрали форму, я в восторге от результата. Атмосфера просто 🔥</div>
+        <div class="review-author">
+          <div class="review-avatar">М</div>
+          <div>
+            <div class="review-name">Мария В.</div>
+            <div class="review-date">Сентябрь 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">Брови теперь идеальные — подобрали форму, которая подходит именно моему лицу. Плюс массаж после тяжёлого дня — просто релакс.</div>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div>
+            <div class="review-name">Елена Д.</div>
+            <div class="review-date">Август 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta" id="contacts">
+  <div class="cta-inner">
+    <div class="section-label">Запишитесь</div>
+    <h2 class="cta-title">Готовы к переменам?</h2>
+    <p class="cta-sub">Одинцово, ул. Маковского, 28 · Работаем каждый день с 9:00 до 21:00</p>
+    <div style="display:flex;justify-content:center;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+      <a href="https://wa.me/79199992355" class="btn-primary" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.981.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c0-5.45 4.436-9.886 9.888-9.886 2.64 0 5.122 1.03 6.99 2.897a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449C18.247 1.245 15.248 0 12.045 0 5.463 0 .104 5.334.1 11.893a11.86 11.86 0 001.594 5.945L0 24l6.335-1.652a11.92 11.92 0 005.688 1.448h.005c6.582 0 11.942-5.336 11.945-11.896 0-3.176-1.24-6.165-3.495-8.411z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://t.me/prime_PrimeBeauty" class="btn-secondary" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.504-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.026-.214.325-.433.896-.655 3.51-1.528 5.847-2.542 7.003-3.04.333-.156.57-.26.712-.3z"/></svg>
+        Telegram
+      </a>
+      <a href="tel:+79199992355" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.46.57 3.58.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        +7 919 999-23-55
+      </a>
+    </div>
+    <div class="cta-contacts">
+      <a href="https://vk.com/baykova.brows" target="_blank">VK · baykova.brows</a>
+      <a href="https://t.me/prime_PrimeBeauty" target="_blank">TG · @prime_PrimeBeauty</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 Prime Beauty · Одинцово, Маковского 28</div>
+    <div class="footer-links">
+      <a href="https://vk.com/baykova.brows" target="_blank">VK</a>
+      <a href="https://t.me/prime_PrimeBeauty" target="_blank">Telegram</a>
+      <a href="https://wa.me/79199992355" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

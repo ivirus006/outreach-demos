@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selfie Beauty — Первоклассный сервис и забота о вас</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: #64748d;
+            background: #ffffff;
+            line-height: 1.7;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 { color: #061b31; font-weight: 300; line-height: 1.2; }
+        h1 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.96px; }
+        h2 { font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.96px; }
+        h3 { font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.64px; }
+        h4 { font-size: 20px; letter-spacing: -0.32px; }
+
+        /* === UTILITY === */
+        .container { max-width: 1168px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 100px 0; }
+
+        /* === NAV === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e5edf5;
+            transition: box-shadow 0.3s;
+        }
+        .nav.scrolled { box-shadow: 0 4px 24px rgba(50,50,93,0.1); }
+        .nav__inner {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 72px;
+        }
+        .nav__logo {
+            font-size: 22px; font-weight: 600; color: #061b31;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .nav__logo svg { width: 28px; height: 28px; }
+        .nav__links { display: flex; gap: 32px; align-items: center; }
+        .nav__links a {
+            font-size: 15px; font-weight: 400; color: #64748d;
+            transition: color 0.2s;
+        }
+        .nav__links a:hover { color: #533afd; }
+        .nav__cta {
+            background: #533afd; color: #fff; border: none;
+            padding: 10px 22px; border-radius: 4px; font-size: 15px;
+            font-weight: 600; cursor: pointer; transition: background 0.2s;
+            font-family: inherit;
+        }
+        .nav__cta:hover { background: #4a29e0; }
+        .nav__burger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+        .nav__burger span { display: block; width: 22px; height: 2px; background: #061b31; margin: 5px 0; transition: 0.3s; }
+
+        /* === HERO === */
+        .hero {
+            padding: 160px 0 120px;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -220px; right: -180px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(249,107,238,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; bottom: -140px; left: -120px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(83,58,253,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero__grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+            align-items: center;
+        }
+        .hero__badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(83,58,253,0.08); color: #533afd;
+            padding: 6px 16px; border-radius: 20px; font-size: 14px;
+            font-weight: 600; margin-bottom: 20px;
+        }
+        .hero__badge svg { width: 16px; height: 16px; }
+        .hero__title { margin-bottom: 24px; }
+        .hero__title span { color: #ea2261; }
+        .hero__subtitle {
+            font-size: 19px; line-height: 1.7; color: #64748d;
+            margin-bottom: 40px; max-width: 520px;
+        }
+        .hero__actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 14px 32px; border-radius: 4px; font-size: 16px;
+            font-weight: 600; cursor: pointer; transition: all 0.2s;
+            font-family: inherit; border: none;
+        }
+        .btn--primary { background: #533afd; color: #fff; }
+        .btn--primary:hover { background: #4a29e0; transform: translateY(-1px); box-shadow: rgba(50,50,93,0.25) 0px 12px 24px -8px, rgba(0,0,0,0.1) 0px 8px 16px -8px; }
+        .btn--outline {
+            background: transparent; color: #061b31;
+            border: 1.5px solid #e5edf5;
+        }
+        .btn--outline:hover { border-color: #533afd; color: #533afd; }
+        .hero__image {
+            position: relative; border-radius: 8px; overflow: hidden;
+            box-shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px;
+        }
+        .hero__image img { width: 100%; height: 480px; object-fit: cover; }
+        .hero__image-float {
+            position: absolute; bottom: -20px; left: -30px;
+            background: #fff; padding: 16px 20px; border-radius: 8px;
+            box-shadow: rgba(50,50,93,0.15) 0px 15px 35px -15px, rgba(0,0,0,0.05) 0px 8px 18px -8px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .hero__image-float-icon {
+            width: 44px; height: 44px; border-radius: 8px;
+            background: linear-gradient(135deg, #533afd, #f96bee);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 20px;
+        }
+        .hero__image-float-text { font-weight: 600; color: #061b31; font-size: 15px; }
+        .hero__image-float-text small { display: block; font-weight: 400; color: #64748d; font-size: 13px; }
+
+        /* === SERVICES === */
+        .services { background: #f8fafc; }
+        .services__header { text-align: center; margin-bottom: 64px; }
+        .services__header p { margin-top: 16px; font-size: 19px; max-width: 560px; margin-left: auto; margin-right: auto; }
+        .services__grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+        }
+        .service-card {
+            background: #fff; border: 1px solid #e5edf5; border-radius: 8px;
+            padding: 40px 32px; position: relative; overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.1) 0px 18px 36px -18px;
+        }
+        .service-card__icon {
+            width: 52px; height: 52px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 24px; font-size: 24px;
+        }
+        .service-card__icon--purple { background: rgba(83,58,253,0.08); color: #533afd; }
+        .service-card__icon--ruby { background: rgba(234,34,97,0.08); color: #ea2261; }
+        .service-card__icon--magenta { background: rgba(249,107,238,0.08); color: #f96bee; }
+        .service-card__icon--navy { background: rgba(6,27,49,0.06); color: #061b31; }
+        .service-card__icon--teal { background: rgba(20,184,166,0.08); color: #14b5a0; }
+        .service-card__icon--amber { background: rgba(245,158,11,0.08); color: #f59e0b; }
+        .service-card__title { margin-bottom: 12px; }
+        .service-card__text { font-size: 15px; margin-bottom: 20px; }
+        .service-card__price {
+            font-size: 14px; font-weight: 600; color: #533afd;
+            background: rgba(83,58,253,0.06); display: inline-block;
+            padding: 4px 12px; border-radius: 4px;
+        }
+        .service-card__image {
+            margin: 20px -32px -40px; height: 160px;
+            overflow: hidden; border-radius: 0 0 8px 8px;
+        }
+        .service-card__image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* === STATS === */
+        .stats {
+            background: #1c1e54; color: #fff; padding: 80px 0;
+            position: relative; overflow: hidden;
+        }
+        .stats::before {
+            content: '';
+            position: absolute; top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(83,58,253,0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .stats__inner { position: relative; z-index: 1; }
+        .stats__grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px;
+            text-align: center;
+        }
+        .stat__number {
+            font-size: clamp(36px, 5vw, 56px); font-weight: 300;
+            letter-spacing: -0.96px; line-height: 1.1;
+            margin-bottom: 8px;
+        }
+        .stat__number span { color: #f96bee; }
+        .stat__label {
+            font-size: 16px; color: rgba(255,255,255,0.65); font-weight: 400;
+        }
+
+        /* === GALLERY === */
+        .gallery__header { text-align: center; margin-bottom: 64px; }
+        .gallery__header p { margin-top: 16px; font-size: 19px; max-width: 560px; margin-left: auto; margin-right: auto; }
+        .gallery__grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+        .gallery__item {
+            border-radius: 8px; overflow: hidden; position: relative;
+            height: 280px;
+            box-shadow: rgba(50,50,93,0.12) 0px 15px 35px -15px, rgba(0,0,0,0.05) 0px 8px 18px -8px;
+            transition: transform 0.3s;
+        }
+        .gallery__item:hover { transform: translateY(-4px); }
+        .gallery__item img { width: 100%; height: 100%; object-fit: cover; }
+        .gallery__item--featured {
+            grid-column: span 2; grid-row: span 2; height: 100%;
+        }
+
+        /* === REVIEWS === */
+        .reviews { background: #f8fafc; }
+        .reviews__header { text-align: center; margin-bottom: 64px; }
+        .reviews__header p { margin-top: 16px; font-size: 19px; max-width: 560px; margin-left: auto; margin-right: auto; }
+        .reviews__grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+        }
+        .review-card {
+            background: #fff; border: 1px solid #e5edf5; border-radius: 8px;
+            padding: 32px; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .review-card:hover {
+            transform: translateY(-2px);
+            box-shadow: rgba(50,50,93,0.2) 0px 20px 40px -20px, rgba(0,0,0,0.08) 0px 12px 24px -12px;
+        }
+        .review-card__stars { color: #f59e0b; margin-bottom: 16px; font-size: 16px; letter-spacing: 2px; }
+        .review-card__text { font-size: 15px; line-height: 1.7; margin-bottom: 20px; color: #475569; }
+        .review-card__author { display: flex; align-items: center; gap: 12px; }
+        .review-card__avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #533afd, #f96bee);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 600; font-size: 16px;
+        }
+        .review-card__name { font-weight: 600; color: #061b31; font-size: 15px; }
+        .review-card__date { font-size: 13px; color: #94a3b8; }
+
+        /* === CTA === */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1c1e54 0%, #2d3060 100%);
+            text-align: center; color: #fff;
+            position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(249,107,238,0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .cta-section h2 { color: #fff; margin-bottom: 20px; position: relative; }
+        .cta-section p { font-size: 19px; color: rgba(255,255,255,0.7); max-width: 540px; margin: 0 auto 40px; position: relative; }
+        .cta-section .btn { position: relative; }
+        .btn--white { background: #fff; color: #1c1e54; }
+        .btn--white:hover { background: #f0f0ff; transform: translateY(-1px); box-shadow: rgba(0,0,0,0.2) 0px 15px 30px -8px; }
+
+        /* === FOOTER === */
+        .footer {
+            background: #061b31; color: rgba(255,255,255,0.6);
+            padding: 64px 0 32px;
+        }
+        .footer__grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer__brand { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 16px; }
+        .footer__desc { font-size: 14px; line-height: 1.7; max-width: 280px; }
+        .footer__heading { font-size: 14px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+        .footer__links a { display: block; font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 12px; transition: color 0.2s; }
+        .footer__links a:hover { color: #f96bee; }
+        .footer__bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 32px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 13px;
+        }
+        .footer__social { display: flex; gap: 16px; }
+        .footer__social a {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: rgba(255,255,255,0.06); display: flex;
+            align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.5); font-size: 16px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .footer__social a:hover { background: #533afd; color: #fff; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .hero__grid { grid-template-columns: 1fr; gap: 48px; }
+            .hero__image { max-width: 560px; }
+            .services__grid { grid-template-columns: repeat(2, 1fr); }
+            .stats__grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+            .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery__item--featured { grid-column: span 2; }
+            .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+            .footer__grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 64px 0; }
+            .hero { padding: 120px 0 64px; }
+            .nav__links { display: none; }
+            .nav__burger { display: block; }
+            .services__grid { grid-template-columns: 1fr; }
+            .stats__grid { grid-template-columns: 1fr 1fr; }
+            .gallery__grid { grid-template-columns: 1fr; }
+            .gallery__item--featured { grid-column: span 1; }
+            .reviews__grid { grid-template-columns: 1fr; }
+            .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+            .hero__actions { flex-direction: column; }
+        .btn { width: 100%; text-align: center; }
+
+        /* Mobile nav open */
+        .nav__links.show { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 24px; gap: 20px; border-bottom: 1px solid #e5edf5; }
+    }
+
+    /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .animate.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="container nav__inner">
+        <a href="#" class="nav__logo">
+            <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="13" stroke="#533afd" stroke-width="2"/><path d="M10 10.5C10 9.67 10.67 9 11.5 9S13 9.67 13 10.5 12.33 12 11.5 12 10 11.33 10 10.5zM15 10.5C15 9.67 15.67 9 16.5 9S18 9.67 18 10.5 17.33 12 16.5 12 15 11.33 15 10.5zM9 16c0 0 2 3.5 5 3.5S19 16 19 16" stroke="#533afd" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Selfie Beauty
+        </a>
+        <div class="nav__links">
+            <a href="#services">Услуги</a>
+            <a href="#gallery">Галерея</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#contacts">Контакты</a>
+            <button class="nav__cta" onclick="window.open('https://wa.me/74951204994','_blank')">Записаться</button>
+        </div>
+        <button class="nav__burger" onclick="document.querySelector('.nav__links').classList.toggle('show')" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="container hero__grid">
+        <div class="animate">
+            <div class="hero__badge">
+                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4h4.5l-3.5 3.5 1 4.5L8 11l-4 2 1-4.5L1.5 5H6z"/></svg>
+                Рейтинг 4.7 · 723 отзыва
+            </div>
+            <h1 class="hero__title">Первоклассный сервис <br>и <span>забота о вас</span></h1>
+            <p class="hero__subtitle">Салон красоты Selfie Beauty — 4 филиала в Москве. Стрижки, окрашивание, маникюр, брови и косметология с любовью к каждой клиентке.</p>
+            <div class="hero__actions">
+                <a href="https://wa.me/74951204994" class="btn btn--primary" target="_blank">Записаться онлайн</a>
+                <a href="#services" class="btn btn--outline">Наши услуги</a>
+            </div>
+        </div>
+        <div class="hero__image animate" style="transition-delay: 0.2s;">
+            <img src="images/hero-interior.jpg" alt="Интерьер салона Selfie Beauty" onerror="this.style.background='linear-gradient(135deg,#533afd,#f96bee)';this.style.height='480px';this.alt='Selfie Beauty';">
+            <div class="hero__image-float">
+                <div class="hero__image-float-icon">✂️</div>
+                <div class="hero__image-float-text">2000+ довольных клиенток<small>Каждый месяц</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+    <div class="container">
+        <div class="services__header animate">
+            <h2>Наши услуги</h2>
+            <p>Полный спектр бьюти-услуг от лучших мастеров Москвы с использованием премиальных материалов</p>
+        </div>
+        <div class="services__grid">
+            <!-- Card 1 -->
+            <div class="service-card animate">
+                <div class="service-card__icon service-card__icon--purple">✂️</div>
+                <h4 class="service-card__title">Стрижки и окрашивание</h4>
+                <p class="service-card__text">Авторские стрижки, балаяж, шатуш, блондирование и креативное окрашивание от ведущих колористов</p>
+                <span class="service-card__price">от 2 000 ₽</span>
+                <div class="service-card__image">
+                    <img src="images/service-hair.jpg" alt="Стрижки и окрашивание" onerror="this.parentElement.style.display='none';">
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="service-card animate" style="transition-delay: 0.1s;">
+                <div class="service-card__icon service-card__icon--ruby">💅</div>
+                <h4 class="service-card__title">Маникюр и педикюр</h4>
+                <p class="service-card__text">Комбинированный маникюр, покрытие гель-лаком, дизайн ногтей и SPA-уход для рук и ног</p>
+                <span class="service-card__price">от 1 800 ₽</span>
+                <div class="service-card__image">
+                    <img src="images/service-nails.jpg" alt="Маникюр и педикюр" onerror="this.parentElement.style.display='none';">
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="service-card animate" style="transition-delay: 0.2s;">
+                <div class="service-card__icon service-card__icon--magenta">👁️</div>
+                <h4 class="service-card__title">Брови и ресницы</h4>
+                <p class="service-card__text">Архитектура бровей, перманентный макияж, наращивание и ламинирование ресниц</p>
+                <span class="service-card__price">от 900 ₽</span>
+                <div class="service-card__image">
+                    <img src="images/service-brows.jpg" alt="Брови и ресницы" onerror="this.parentElement.style.display='none';">
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="service-card animate" style="transition-delay: 0.3s;">
+                <div class="service-card__icon service-card__icon--navy">💄</div>
+                <h4 class="service-card__title">Визаж и макияж</h4>
+                <p class="service-card__text">Вечерний, свадебный и дневной макияж, обучение техникам нанесения и подбор косметики</p>
+                <span class="service-card__price">от 3 000 ₽</span>
+            </div>
+            <!-- Card 5 -->
+            <div class="service-card animate" style="transition-delay: 0.4s;">
+                <div class="service-card__icon service-card__icon--teal">🧴</div>
+                <h4 class="service-card__title">Косметология</h4>
+                <p class="service-card__text">Чистка лица, пилинги, мезотерапия, аппаратная косметология и анти-эйдж программы</p>
+                <span class="service-card__price">от 1 500 ₽</span>
+            </div>
+            <!-- Card 6 -->
+            <div class="service-card animate" style="transition-delay: 0.5s;">
+                <div class="service-card__icon service-card__icon--amber">✨</div>
+                <h4 class="service-card__title">Эпиляция</h4>
+                <p class="service-card__text">Восковая депиляция, шугаринг, лазерная эпиляция — гладкая кожа надолго</p>
+                <span class="service-card__price">от 1 500 ₽</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+    <div class="container stats__inner">
+        <div class="stats__grid">
+            <div class="animate">
+                <div class="stat__number">4<span>+</span></div>
+                <div class="stat__label">Филиала в Москве</div>
+            </div>
+            <div class="animate" style="transition-delay: 0.1s;">
+                <div class="stat__number">7<span>23</span></div>
+                <div class="stat__label">Положительных отзывов</div>
+            </div>
+            <div class="animate" style="transition-delay: 0.2s;">
+                <div class="stat__number">4.7</div>
+                <div class="stat__label">Средний рейтинг</div>
+            </div>
+            <div class="animate" style="transition-delay: 0.3s;">
+                <div class="stat__number">8<span>+</span></div>
+                <div class="stat__label">Лет на рынке</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery section" id="gallery">
+    <div class="container">
+        <div class="gallery__header animate">
+            <h2>Работы наших мастеров</h2>
+            <p>Каждый визит — это маленькое преображение, которое дарит уверенность и радость</p>
+        </div>
+        <div class="gallery__grid">
+            <div class="gallery__item gallery__item--featured animate">
+                <img src="images/gallery-1.jpg" alt="Работа мастера Selfie Beauty" onerror="this.style.background='linear-gradient(135deg,#e5edf5,#c7d2e0)';this.alt='Gallery';">
+            </div>
+            <div class="gallery__item animate" style="transition-delay: 0.1s;">
+                <img src="images/service-nails.jpg" alt="Маникюр" onerror="this.style.background='linear-gradient(135deg,#fce4f6,#f0c4f8)';this.alt='Nails';">
+            </div>
+            <div class="gallery__item animate" style="transition-delay: 0.2s;">
+                <img src="images/service-brows.jpg" alt="Брови" onerror="this.style.background='linear-gradient(135deg,#e5edf5,#d0dff5)';this.alt='Brows';">
+            </div>
+            <div class="gallery__item animate" style="transition-delay: 0.3s;">
+                <img src="images/service-hair.jpg" alt="Стрижка" onerror="this.style.background='linear-gradient(135deg,#f5e6ff,#dcc4f5)';this.alt='Hair';">
+            </div>
+            <div class="gallery__item animate" style="transition-delay: 0.4s;">
+                <img src="images/hero-interior.jpg" alt="Интерьер" onerror="this.style.background='linear-gradient(135deg,#e5edf5,#b8c9de)';this.alt='Interior';">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews section" id="reviews">
+    <div class="container">
+        <div class="reviews__header animate">
+            <h2>Что говорят клиентки</h2>
+            <p>Реальные отзывы от наших дорогих гостей</p>
+        </div>
+        <div class="reviews__grid">
+            <div class="review-card animate">
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">«Пришла на стрижку — ушла с новым настроением! Мастер Ольга подобрала идеальный оттенок блонд. Салон чистый, атмосфера супер, кофе вкусный.»</p>
+                <div class="review-card__author">
+                    <div class="review-card__avatar">АК</div>
+                    <div>
+                        <div class="review-card__name">Анна Козлова</div>
+                        <div class="review-card__date">2 недели назад</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card animate" style="transition-delay: 0.1s;">
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">«Лучший маникюр в Москве! Покрытие держится 3 недели без сколов. Мастера — настоящие художники. Записываюсь только сюда.»</p>
+                <div class="review-card__author">
+                    <div class="review-card__avatar">МП</div>
+                    <div>
+                        <div class="review-card__name">Мария Петрова</div>
+                        <div class="review-card__date">1 месяц назад</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card animate" style="transition-delay: 0.2s;">
+                <div class="review-card__stars">★★★★★</div>
+                <p class="review-card__text">«Делала архитектуру бровей — результат превзошёл ожидания! Лицо стало более выразительным. Спасибо мастеру Ирме за профессионализм!»</p>
+                <div class="review-card__author">
+                    <div class="review-card__avatar">ЕС</div>
+                    <div>
+                        <div class="review-card__name">Елена Сидорова</div>
+                        <div class="review-card__date">3 недели назад</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacts">
+    <div class="container">
+        <h2 class="animate">Запишитесь прямо сейчас</h2>
+        <p class="animate">Приходите в Selfie Beauty — мы знаем, как подчеркнуть вашу уникальную красоту</p>
+        <div class="animate" style="transition-delay:0.2s;">
+            <a href="https://wa.me/74951204994" class="btn btn--white" target="_blank">Написать в WhatsApp</a>
+            &nbsp;&nbsp;
+            <a href="tel:+74951204994" class="btn btn--outline" style="color:#fff; border-color:rgba(255,255,255,0.3);">Позвонить</a>
+        </div>
+        <div style="margin-top: 40px; font-size: 15px; color: rgba(255,255,255,0.5);">
+            📍 Москва, ул. Подвойского, 20 &nbsp;·&nbsp; 📞 +7 (495) 120-49-94
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer__grid">
+            <div>
+                <div class="footer__brand">✨ Selfie Beauty</div>
+                <p class="footer__desc">Первоклассный сервис и забота о вас. 4 филиала в Москве с командой лучших бьюти-специалистов.</p>
+                <div style="margin-top: 20px; font-size: 14px;">
+                    📍 ул. Подвойского, 20<br>
+                    📞 +7 (495) 120-49-94<br>
+                    💬 <a href="https://wa.me/74951204994" style="color: #f96bee;">WhatsApp</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer__heading">Услуги</div>
+                <div class="footer__links">
+                    <a href="#services">Стрижки и окрашивание</a>
+                    <a href="#services">Маникюр и педикюр</a>
+                    <a href="#services">Брови и ресницы</a>
+                    <a href="#services">Визаж и макияж</a>
+                    <a href="#services">Косметология</a>
+                    <a href="#services">Эпиляция</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer__heading">Филиалы</div>
+                <div class="footer__links">
+                    <a href="#">ул. Подвойского, 20</a>
+                    <a href="#">ул. Перовская, 12</a>
+                    <a href="#">ул. Ставропольская, 7</a>
+                    <a href="#">ул. Ивановская, 3</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer__heading">Мы в соцсетях</div>
+                <div class="footer__links">
+                    <a href="#">Instagram</a>
+                    <a href="#">ВКонтакте</a>
+                    <a href="#">Telegram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <span>© 2025 Selfie Beauty. Все права защищены.</span>
+            <div class="footer__social">
+                <a href="#" aria-label="Telegram">✈️</a>
+                <a href="#" aria-label="VK">🔵</a>
+                <a href="#" aria-label="Instagram">📷</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Nav scroll shadow
+window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+// Mobile menu toggle
+function toggleMobile() {
+    const links = document.querySelector('.nav__links');
+    if (links.style.display === 'flex') {
+        links.style.display = 'none';
+    } else {
+        links.style.display = 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '72px';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = '#fff';
+        links.style.padding = '24px';
+        links.style.gap = '20px';
+        links.style.boxShadow = '0 8px 32px rgba(50,50,93,0.12)';
+        links.style.borderBottom = '1px solid #e5edf5';
+    }
+}
+</script>
+</body>
+</html>
